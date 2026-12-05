@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010"><title>REELCRAFT — Creative Studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#0b0c0e;--panel:#131519;--panel2:#191c21;--line:#292d34;--muted:#9298a3;--orange:#ffa200;--white:#f5f5f2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif}button{font:inherit}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{padding:28px 18px;border-right:1px solid var(--line);background:#101114}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 36px;font:700 20px 'Space Grotesk';letter-spacing:1px}.mark{width:34px;height:34px;border-radius:10px;background:var(--orange);color:#111;display:grid;place-items:center;font-size:19px}.navlabel{color:#666d78;font-size:10px;letter-spacing:1.7px;font-weight:700;padding:0 12px;margin:15px 0 10px}.nav a{display:flex;gap:13px;align-items:center;text-decoration:none;color:#aeb3bc;padding:12px;border-radius:9px;margin:3px 0;font-size:13px}.nav a.active,.nav a:hover{background:#24201a;color:#fff}.nav a.active .ico{color:var(--orange)}.ico{width:18px;text-align:center;font-size:16px}.profile{position:absolute;bottom:22px;left:20px;right:20px;border-top:1px solid var(--line);padding:18px 4px 0;display:flex;gap:10px;align-items:center}.avatar{width:34px;height:34px;border-radius:50%;background:#343941;display:grid;place-items:center;font-size:12px}.profile small{display:block;color:var(--muted);margin-top:3px}.main{padding:32px 4.5%;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}.eyebrow{font-size:11px;color:var(--orange);letter-spacing:2px;font-weight:700}.top h1{font:600 28px 'Space Grotesk';margin:7px 0}.sub{color:var(--muted);font-size:13px}.actions{display:flex;gap:10px}.btn{border:1px solid var(--line);background:var(--panel);color:white;border-radius:8px;padding:11px 15px;font-size:12px;cursor:pointer}.btn.primary{background:var(--orange);border-color:var(--orange);color:#151515;font-weight:700}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}.stat{padding:19px}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.statnum{font:600 28px 'Space Grotesk';margin:14px 0 5px}.trend{font-size:11px;color:#8ccf9c}.content{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}.card{padding:21px}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.card h2{font:600 15px 'Space Grotesk';margin:0}.muted{color:var(--muted);font-size:11px}.project{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:12px}.project:first-of-type{border-top:0}.project strong{font-size:13px;font-weight:600}.project p{font-size:11px;color:var(--muted);margin:5px 0 10px}.bar{height:5px;background:#2b3037;border-radius:9px;overflow:hidden;max-width:280px}.bar span{display:block;height:100%;background:var(--orange);border-radius:9px}.pct{font-size:11px;color:#c4c7cc}.status{font-size:10px;padding:5px 8px;border-radius:20px;background:#252a30;color:#cbd0d8;height:max-content}.status.review{background:#332817;color:#ffc15b}.status.done{background:#183023;color:#83d49d}.task{display:flex;gap:11px;padding:13px 0;border-top:1px solid var(--line);align-items:center}.task:first-of-type{border-top:0}.dot{width:7px;height:7px;background:var(--orange);border-radius:50%}.task strong{font-size:12px}.task small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.welcome{background:linear-gradient(110deg,#211b10,#151719 65%);border:1px solid #40321b;border-radius:12px;padding:22px 24px;margin-bottom:20px}.welcome h2{font:600 19px 'Space Grotesk';margin:0 0 7px}.welcome p{font-size:12px;color:#b5b0a6;margin:0}.welcome b{color:var(--orange)}.foot{color:#555c66;font-size:10px;text-align:center;margin-top:25px}
+@media(max-width:900px){.app{grid-template-columns:75px 1fr}.side{padding:22px 10px}.brand{padding:0 10px 32px;font-size:0}.brand .mark{flex:none}.navlabel,.nav a span:last-child,.profile>div:last-child{display:none}.nav a{justify-content:center;padding:13px}.profile{left:12px;right:12px;justify-content:center}.stats{grid-template-columns:repeat(2,1fr)}.content{grid-template-columns:1fr}}
+@media(max-width:560px){.main{padding:24px 16px}.top{align-items:flex-start;gap:14px}.top h1{font-size:23px}.actions .btn:first-child{display:none}.stats{gap:9px}.stat{padding:14px}.statnum{font-size:23px}.welcome{padding:18px}.card{padding:16px}}
+</style>
+</head>
+<body><div class="app">
+<aside class="side"><div class="brand"><span class="mark">▶</span>REELCRAFT</div>
+<div class="navlabel">WORKSPACE</div><nav class="nav">
+<a class="active" href="#"><span class="ico">▦</span><span>Overview</span></a>
+<a href="#projects"><span class="ico">▣</span><span>Projects</span></a>
+<a href="#clients"><span class="ico">♙</span><span>Clients</span></a>
+<a href="#deliveries"><span class="ico">⇧</span><span>Deliveries</span></a>
+<div class="navlabel">BUSINESS</div>
+<a href="#plans"><span class="ico">◷</span><span>Editing Plans</span></a>
+<a href="#pricing"><span class="ico">◇</span><span>Pricing</span></a>
+<a href="#invoices"><span class="ico">▤</span><span>Invoices</span></a>
+<div class="navlabel">SYSTEM</div>
+<a href="#settings"><span class="ico">⚙</span><span>Settings</span></a></nav>
+<div class="profile"><div class="avatar">RC</div><div><b style="font-size:12px">Studio Admin</b><small>Administrator</small></div></div>
+</aside>
+<main class="main">
+<header class="top"><div><div class="eyebrow">CREATIVE STUDIO / WORKSPACE</div><h1>Dashboard Overview</h1><div class="sub">Here's what's happening with your studio today.</div></div><div class="actions"><button class="btn" onclick="alert('Project creation will be enabled when we connect the database.')">＋ New project</button><button class="btn primary" onclick="alert('Client accounts will be enabled in the authentication phase.')">＋ Add client</button></div></header>
+<section class="welcome"><h2>Welcome to <b>REELCRAFT</b>.</h2><p>Your creative workflow, organized in one place. Manage projects, clients and deliveries.</p></section>
+<section class="stats">
+<div class="stat"><div class="stathead"><span>Active projects</span><span>▣</span></div><div class="statnum">08</div><div class="trend">Across your studio</div></div>
+<div class="stat"><div class="stathead"><span>Total clients</span><span>♙</span></div><div class="statnum">12</div><div class="trend">Client workspace</div></div>
+<div class="stat"><div class="stathead"><span>Pending deliveries</span><span>⇧</span></div><div class="statnum">03</div><div class="trend">Need your attention</div></div>
+<div class="stat"><div class="stathead"><span>Monthly revenue</span><span>◇</span></div><div class="statnum">—</div><div class="muted">Connect payments to track revenue</div></div>
+</section>
+<section class="content"><div class="card" id="projects"><div class="cardhead"><h2>Recent projects</h2><a class="muted" href="#projects" style="text-decoration:none">View all →</a></div>
+<div class="project"><div><strong>Tech Review — Episode 04</strong><p>Client: Alex Morgan · Due Dec 08</p><div class="bar"><span style="width:78%"></span></div></div><div><span class="status">In progress</span><div class="pct" style="margin-top:10px;text-align:right">78%</div></div></div>
+<div class="project"><div><strong>Product Launch Reel</strong><p>Client: Nova Store · Due Dec 06</p><div class="bar"><span style="width:92%"></span></div></div><div><span class="status review">In review</span><div class="pct" style="margin-top:10px;text-align:right">92%</div></div></div>
+<div class="project"><div><strong>YouTube Documentary</strong><p>Client: Sam Studio · Due Dec 12</p><div class="bar"><span style="width:35%"></span></div></div><div><span class="status">In progress</span><div class="pct" style="margin-top:10px;text-align:right">35%</div></div></div>
+<div class="project"><div><strong>Brand Commercial</strong><p>Client: Urban Co. · Delivered</p><div class="bar"><span style="width:100%"></span></div></div><div><span class="status done">Completed</span><div class="pct" style="margin-top:10px;text-align:right">100%</div></div></div>
+</div>
+<div class="card"><div class="cardhead"><h2>Upcoming deadlines</h2><span class="muted">THIS WEEK</span></div>
+<div class="task"><span class="dot"></span><div><strong>Product Launch Reel</strong><small>Nova Store · Dec 06</small></div></div>
+<div class="task"><span class="dot"></span><div><strong>Tech Review — Episode 04</strong><small>Alex Morgan · Dec 08</small></div></div>
+<div class="task"><span class="dot"></span><div><strong>YouTube Documentary</strong><small>Sam Studio · Dec 12</small></div></div>
+<div class="task"><span class="dot"></span><div><strong>Podcast Highlights</strong><small>Creator Hub · Dec 14</small></div></div>
+</div></section>
+<div class="foot">REELCRAFT STUDIO MANAGEMENT · CRAFTING STORIES, FRAME BY FRAME.</div>
+</main></div></body></html>
