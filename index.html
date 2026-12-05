@@ -87,7 +87,7 @@ async function loadData(){const admin=profile.role==='admin';const queries=[db.f
 function clientName(id){return cache.clients.find(c=>c.id===id)?.full_name||'Client'}
 function projectName(id){return cache.projects.find(p=>p.id===id)?.title||'Project'}
 function projectHtml(p){return '<div class="project"><div style="min-width:0"><strong>'+esc(p.title)+'</strong><p>'+(profile.role==='admin'?'Client: '+esc(clientName(p.client_id))+' · ':'')+'Due: '+date(p.due_date)+'</p><div class="bar"><span style="width:'+Number(p.progress||0)+'%"></span></div></div><div style="text-align:right"><span class="status '+(p.status==='review'?'review':p.status==='completed'?'done':'')+'">'+esc(statusLabel(p.status))+'</span><div class="muted2" style="margin-top:8px">'+Number(p.progress||0)+'%</div></div></div>'}
-function renderAll(){const active=cache.projects.filter(p=>!['completed','on_hold'].includes(p.status)).length;$('statProjects').textContent=active;$('statClients').textContent=profile.role==='admin'?cache.clients.length:'—';$('statDeliveries').textContent=cache.deliveries.length;$('statInvoices').textContent=cache.invoices.filter(i=>i.status==='unpaid'||i.status==='overdue').length;
+function renderAllBase(){const active=cache.projects.filter(p=>!['completed','on_hold'].includes(p.status)).length;$('statProjects').textContent=active;$('statClients').textContent=profile.role==='admin'?cache.clients.length:'—';$('statDeliveries').textContent=cache.deliveries.length;$('statInvoices').textContent=cache.invoices.filter(i=>i.status==='unpaid'||i.status==='overdue').length;
 $('recentProjects').innerHTML=cache.projects.slice(0,5).map(projectHtml).join('')||'<div class="empty">No projects yet.</div>';$('projectsList').innerHTML=cache.projects.map(projectHtml).join('')||'<div class="empty">No projects have been assigned yet.</div>';
 $('recentDeliveries').innerHTML=cache.deliveries.slice(0,4).map(deliveryHtml).join('')||'<div class="empty">No deliveries yet.</div>';$('deliveriesList').innerHTML=cache.deliveries.map(deliveryHtml).join('')||'<div class="empty">No files have been shared yet.</div>';
 $('clientsList').innerHTML=cache.clients.map(c=>'<div class="item"><div><strong>'+esc(c.full_name||'New client')+'</strong><p>'+esc(c.company||'')+'</p></div><span class="status">Client</span></div>').join('')||'<div class="empty">No client accounts yet.</div>';
@@ -128,7 +128,6 @@ function projectHtml(p){
  }
  return '<div class="project" style="align-items:flex-start"><div style="min-width:0;flex:1"><strong>'+esc(p.title)+'</strong><p>'+(admin?'Client: '+esc(clientName(p.client_id))+' · ':'')+'Due: '+date(p.due_date)+' · '+money(p.price)+'</p><p>Revisions used: '+used+' / '+limit+' · '+remaining+' remaining</p><div class="bar"><span style="width:'+Number(p.progress||0)+'%"></span></div>'+controls+'</div><div style="text-align:right"><span class="status">'+esc(statusLabel(p.status))+'</span><div class="muted2" style="margin-top:8px">'+Number(p.progress||0)+'%</div></div></div>';
 }
-const renderAllBase=renderAll;
 function renderAll(){
  renderAllBase();
  const admin=profile.role==='admin';
