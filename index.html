@@ -32,7 +32,7 @@
   <button class="btn primary full" id="authSubmit">Sign in</button>
  </form>
  <div class="message" id="authMessage"></div>
- <div class="auth-switch"><span id="switchText">New to REELCRAFT?</span> <button class="link" id="switchMode" type="button">Create client account</button></div>
+ <div class="auth-switch">Studio administrator access only.</div>
 </div></div>
 <div class="app" id="app">
 <aside class="side"><div class="brand"><span class="mark">▶</span>REELCRAFT</div>
@@ -73,7 +73,7 @@ function msg(el,t){$(el).textContent=t}
 function showAuth(){ $('auth').style.display='grid';$('app').style.display='none'; }
 function showApp(){ $('auth').style.display='none';$('app').style.display='grid'; }
 function setAuthMode(signup){isSignup=signup;$('authTitle').textContent=signup?'Create your client account.':'Welcome back.';$('authSub').textContent=signup?'Create an account to view your projects and receive video deliveries.':'Sign in to manage your projects and video deliveries.';$('nameField').classList.toggle('hidden',!signup);$('companyField').classList.toggle('hidden',!signup);$('authSubmit').textContent=signup?'Create account':'Sign in';$('switchText').textContent=signup?'Already have an account?':'New to REELCRAFT?';$('switchMode').textContent=signup?'Sign in':'Create client account';msg('authMessage','');}
-$('switchMode').onclick=()=>setAuthMode(!isSignup);
+$('switchMode')?.remove();
 $('authForm').onsubmit=async e=>{e.preventDefault();const email=$('email').value.trim(),password=$('password').value;const btn=$('authSubmit');btn.disabled=true;btn.textContent='Please wait…';msg('authMessage','');
 try{if(isSignup){const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:$('fullName').value.trim(),company:$('company').value.trim()}}});if(error)throw error;if(data.session){await boot(data.session.user)}else{msg('authMessage','Account created. Check your email to confirm, then sign in.')}}else{const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await boot(data.user)}}catch(err){msg('authMessage',err.message||'Something went wrong.')}finally{btn.disabled=false;btn.textContent=isSignup?'Create account':'Sign in';}};
 $('logout').onclick=async()=>{await db.auth.signOut();currentUser=null;profile=null;showAuth();};
