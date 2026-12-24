@@ -62,7 +62,7 @@
 <script>
 const SUPABASE_URL = 'https://arwuieexunlmxlgcvymq.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Zyd_V97XWML7ucI9iAxUKg_UISg9ZtM';
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.localStorage } });
 let currentUser=null, profile=null, isSignup=false, cache={projects:[],clients:[],deliveries:[],plans:[],invoices:[],revisions:[],priceHistory:[]};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
